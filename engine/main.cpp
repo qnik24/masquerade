@@ -1,7 +1,11 @@
 #include <iostream>
+#include "chess/cprimitives.h"
+
+using std::cout;
+using std::endl;
 
 int main(int argv, char* argc[]) {
-	std::cout << argc[0] << std::endl;
+	
 
 	return EXIT_SUCCESS;
 }

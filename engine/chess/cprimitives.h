@@ -1,22 +1,45 @@
 #pragma once
 
+#include <assert.h>
+
+#include "cvalues.h"
+
 class CSquare {
 public:
-	CSquare() : m_index(0) {}
-	CSquare(unsigned idx) : m_index(idx) {}
+	constexpr CSquare() : m_index(0) {}
+	constexpr CSquare(unsigned idx) : m_index(idx) {}
+    
+    static bool isValidCoordinate(unsigned file, unsigned rank) {
+        return (0 <= file && file <= 7) && (0 <= rank && rank <= 7);
+    }
 
+    static CSquare makeSquare(unsigned file, unsigned rank) {
+        assert(isValidCoordinate(file, rank));
+        return (rank << 3) + file;
+    }
+
+    // GETTERS
+    unsigned getFile() const {
+        return m_index % 8;
+    }
+
+    unsigned getRank() const {
+        return m_index / 8;
+    }
+
+    unsigned getDiagonal() const {
+        return 7 + getRank() - getFile();
+    }
+
+    unsigned getAntiDiagonal() const {
+        return getRank() + getFile();
+    }
+
+    const char* notation() const {
+        return SQ2STR[m_index];
+    }
 
 private:
 	unsigned m_index;
-    const char* SQSTR[65] = {
-    "a1", "b1", "c1", "d1", "e1", "f1", "g1", "h1",
-    "a2", "b2", "c2", "d2", "e2", "f2", "g2", "h2",
-    "a3", "b3", "c3", "d3", "e3", "f3", "g3", "h3",
-    "a4", "b4", "c4", "d4", "e4", "f4", "g4", "h4",
-    "a5", "b5", "c5", "d5", "e5", "f5", "g5", "h5",
-    "a6", "b6", "c6", "d6", "e6", "f6", "g6", "h6",
-    "a7", "b7", "c7", "d7", "e7", "f7", "g7", "h7",
-    "a8", "b8", "c8", "d8", "e8", "f8", "g8", "h8",
-    "None"
-    };
+
 };
