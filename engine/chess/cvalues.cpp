@@ -1,16 +1,16 @@
 #include "cvalues.h"
 
-constexpr rBitmap kFileMasks[8] = {
+const unsigned long long kFileMask[] = {
     0x0101010101010101ull, 0x0202020202020202ull, 0x0404040404040404ull, 0x0808080808080808ull,
     0x1010101010101010ull, 0x2020202020202020ull, 0x4040404040404040ull, 0x8080808080808080ull
 };
 
-constexpr rBitmap kRankMasks[8] = {
+const unsigned long long kRankMask[] = {
     0x00000000000000ffull, 0x000000000000ff00ull, 0x0000000000ff0000ull, 0x00000000ff000000ull,
     0x000000ff00000000ull, 0x0000ff0000000000ull, 0x00ff000000000000ull, 0xff00000000000000ull
 };
 
-constexpr rBitmap kDiagonalMasks[15] = {
+const unsigned long long kDiagonalMask[] = {
     0x80, 0x8040, 0x804020,
     0x80402010, 0x8040201008, 0x804020100804,
     0x80402010080402, 0x8040201008040201, 0x4020100804020100,
@@ -18,7 +18,7 @@ constexpr rBitmap kDiagonalMasks[15] = {
     0x402010000000000, 0x201000000000000, 0x100000000000000,
 };
 
-constexpr rBitmap kAntiDiagonalMasks[15] = {
+extern const unsigned long long kAntiDiagonalMask[] = {
     0x1, 0x102, 0x10204,
     0x1020408, 0x102040810, 0x10204081020,
     0x1020408102040, 0x102040810204080, 0x204081020408000,

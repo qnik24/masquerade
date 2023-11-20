@@ -1,15 +1,12 @@
 #pragma once
 
-typedef unsigned long long rBitmap;
-typedef unsigned rPositional;
-
-enum CColor : rPositional {
+enum CColor : unsigned {
     WHITE,
     BLACK,
     COLOR_LIMIT
 };
 
-enum CFile : rPositional {
+enum CFile : unsigned {
     FILE_A,
     FILE_B,
     FILE_C,
@@ -21,7 +18,7 @@ enum CFile : rPositional {
     FILE_LIMIT
 };
 
-enum CRank : rPositional {
+enum CRank : unsigned {
     RANK_1,
     RANK_2,
     RANK_3,
@@ -33,16 +30,16 @@ enum CRank : rPositional {
     RANK_LIMIT
 };
 
-extern const rBitmap kFileMask;
-extern const rBitmap kRankMask;
-extern const rBitmap kDiagonalMask;
-extern const rBitmap kAntiDiagonalMask;
+extern const unsigned long long kFileMask[];
+extern const unsigned long long kRankMask[];
+extern const unsigned long long kDiagonalMask[];
+extern const unsigned long long kAntiDiagonalMask[];
 
 constexpr CRank relativeRank(bool side, unsigned rank) {
     return side ? static_cast<CRank>(RANK_8 - rank) : static_cast<CRank>(rank);
 }
 
-enum CSQRVALUES : unsigned {
+enum CSqrValues : unsigned {
     a1, b1, c1, d1, e1, f1, g1, h1,
     a2, b2, c2, d2, e2, f2, g2, h2,
     a3, b3, c3, d3, e3, f3, g3, h3,
