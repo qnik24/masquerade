@@ -1,12 +1,12 @@
 #pragma once
 
-enum CColor : unsigned {
+enum CColor {
     WHITE,
     BLACK,
     COLOR_LIMIT
 };
 
-enum CFile : unsigned {
+enum CFile {
     FILE_A,
     FILE_B,
     FILE_C,
@@ -18,7 +18,7 @@ enum CFile : unsigned {
     FILE_LIMIT
 };
 
-enum CRank : unsigned {
+enum CRank {
     RANK_1,
     RANK_2,
     RANK_3,
