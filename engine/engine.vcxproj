@@ -147,11 +147,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="chess\attack_tables.cpp" />
     <ClCompile Include="chess\cprimitives.cpp" />
     <ClCompile Include="chess\cvalues.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="chess\attack_tables.h" />
     <ClInclude Include="chess\cprimitives.h" />
     <ClInclude Include="chess\cvalues.h" />
   </ItemGroup>

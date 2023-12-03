@@ -2,7 +2,6 @@
 
 #include <assert.h>
 #include <string>
-#include <initializer_list>
 
 #if defined(_MSC_VER) && defined(_WIN64)
 #include <nmmintrin.h>
@@ -44,18 +43,21 @@ public:
     constexpr CBitmap() : m_Map(0) {}
     constexpr CBitmap(unsigned long long other) : m_Map(other) {}
     constexpr CBitmap(const CBitmap& other) : m_Map(other.m_Map) {}
-    CBitmap(std::initializer_list<unsigned> idxs) {
-        m_Map = 0ull;
-        for (unsigned idx : idxs)
-            set(idx);
-    }
 
-    // SETTERS
+    // FUNCS
     void set(CSquare idx) { m_Map |= (1ull << idx); }
     void pop(CSquare idx) { m_Map &= ~(1ull << idx); }
+    CSquare poplsb() { CSquare sq = lsb(); pop(sq); return sq; }
+    CBitmap reverse() const;
+
+    // OVERLOAD INLINES
+    CBitmap operator&(const CBitmap& other) { return CBitmap(m_Map & other.m_Map); }
+    CBitmap operator|(const CBitmap& other) { return CBitmap(m_Map | other.m_Map); }
 
     // GETTERS
     bool isSet(CSquare idx) const { return static_cast<bool>(m_Map & (1ull << idx)); }
+    CSquare lsb() const;
+    long long count() const;
     std::string ppbb() const;
 
 private:
