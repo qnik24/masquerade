@@ -53,6 +53,11 @@ public:
     // OVERLOAD INLINES
     CBitmap operator&(const CBitmap& other) { return CBitmap(m_Map & other.m_Map); }
     CBitmap operator|(const CBitmap& other) { return CBitmap(m_Map | other.m_Map); }
+    // FOR HYPERBOLA QUINTESSENCE
+    CBitmap operator^(const CBitmap& other) { return CBitmap(m_Map ^ other.m_Map); }
+    CBitmap operator<<(const unsigned& shift) { return CBitmap(m_Map << shift); }
+    CBitmap operator-(const CBitmap& other) { return CBitmap(m_Map - other.m_Map); }
+    unsigned operator*(const unsigned& val) { return m_Map * val; }
 
     // GETTERS
     bool isSet(CSquare idx) const { return static_cast<bool>(m_Map & (1ull << idx)); }

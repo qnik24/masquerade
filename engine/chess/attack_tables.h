@@ -17,6 +17,9 @@ extern const CBitmap kPawnAttacks[COLOR_LIMIT][SQUARE_LIMIT];
 extern const CBitmap kKnightAttacks[SQUARE_LIMIT];
 extern const CBitmap kKingAttacks[SQUARE_LIMIT];
 
+extern const Magic RookTable[SQUARE_LIMIT];
+extern const Magic BishopTable[SQUARE_LIMIT];
+
 void initAttackTables();
 
 inline CBitmap pawnAttacks(bool color, CSquare position) {
