@@ -50,20 +50,32 @@ public:
     CSquare poplsb() { CSquare sq = lsb(); pop(sq); return sq; }
     CBitmap reverse() const;
 
-    // OVERLOAD INLINES
-    CBitmap operator&(const CBitmap& other) { return CBitmap(m_Map & other.m_Map); }
-    CBitmap operator|(const CBitmap& other) { return CBitmap(m_Map | other.m_Map); }
-    // FOR HYPERBOLA QUINTESSENCE
-    CBitmap operator^(const CBitmap& other) { return CBitmap(m_Map ^ other.m_Map); }
-    CBitmap operator<<(const unsigned& shift) { return CBitmap(m_Map << shift); }
-    CBitmap operator-(const CBitmap& other) { return CBitmap(m_Map - other.m_Map); }
-    unsigned operator*(const unsigned& val) { return m_Map * val; }
+
+    // DO SPEED TESTS BETWEEN THESE TWO
+    
+    // 1
+    // OVERLOAD OPS
+    CBitmap& operator=(const CBitmap& other) { m_Map = other.m_Map; return *this; }
+    CBitmap operator&(const CBitmap& other) { return m_Map & other.m_Map; }
+    CBitmap operator|(const CBitmap& other) { return m_Map | other.m_Map; }
+    CBitmap operator~() const { return ~m_Map; }
+    CBitmap operator^(const CBitmap& other) { return m_Map ^ other.m_Map; }
+    CBitmap operator<<(const unsigned& shift) { return m_Map << shift; }
+    CBitmap operator>>(const unsigned& shift) { return m_Map >> shift;  }
+    CBitmap operator-(const CBitmap& other) { return m_Map - other.m_Map; }
+    CBitmap operator*(const unsigned long long& val) { return m_Map * val; }
+    bool operator !=(const CBitmap& other) const { return m_Map != other.m_Map; }
+
+    // 2
+    // operator unsigned long long() const { return m_Map; }
+
 
     // GETTERS
     bool isSet(CSquare idx) const { return static_cast<bool>(m_Map & (1ull << idx)); }
     CSquare lsb() const;
     long long count() const;
     std::string ppbb() const;
+    unsigned long long asULL() const { return m_Map; }
 
 private:
     unsigned long long m_Map;

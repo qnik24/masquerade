@@ -76,8 +76,7 @@ const CBitmap kKingAttacks[SQUARE_LIMIT] = {
     0x2838000000000000ull, 0x5070000000000000ull, 0xa0e0000000000000ull, 0x40c0000000000000ull
 };
 
-namespace {
-    constexpr uint64_t kRookMagics[64] = {
+constexpr uint64_t kRookMagics[64] = {
     0xA180022080400230ull, 0x0040100040022000ull, 0x0080088020001002ull, 0x0080080280841000ull,
     0x4200042010460008ull, 0x04800A0003040080ull, 0x0400110082041008ull, 0x008000A041000880ull,
     0x10138001A080C010ull, 0x0000804008200480ull, 0x00010011012000C0ull, 0x0022004128102200ull,
@@ -94,29 +93,99 @@ namespace {
     0xFFFFFFE9FFE7CE00ull, 0xFFFFFFF5FFF3E600ull, 0x0010301802830400ull, 0x510FFFF5F63C96A0ull,
     0xEBFFFFB9FF9FC526ull, 0x61FFFEDDFEEDAEAEull, 0x53BFFFEDFFDEB1A2ull, 0x127FFFB9FFDFB5F6ull,
     0x411FFFDDFFDBF4D6ull, 0x0801000804000603ull, 0x0003FFEF27EEBE74ull, 0x7645FFFECBFEA79Eull,
-    };
+};
+
+constexpr uint64_t kBishopMagics[64] = {
+    0xFFEDF9FD7CFCFFFFull, 0xFC0962854A77F576ull, 0x5822022042000000ull, 0x2CA804A100200020ull,
+    0x0204042200000900ull, 0x2002121024000002ull, 0xFC0A66C64A7EF576ull, 0x7FFDFDFCBD79FFFFull,
+    0xFC0846A64A34FFF6ull, 0xFC087A874A3CF7F6ull, 0x1001080204002100ull, 0x1810080489021800ull,
+    0x0062040420010A00ull, 0x5028043004300020ull, 0xFC0864AE59B4FF76ull, 0x3C0860AF4B35FF76ull,
+    0x73C01AF56CF4CFFBull, 0x41A01CFAD64AAFFCull, 0x040C0422080A0598ull, 0x4228020082004050ull,
+    0x0200800400E00100ull, 0x020B001230021040ull, 0x7C0C028F5B34FF76ull, 0xFC0A028E5AB4DF76ull,
+    0x0020208050A42180ull, 0x001004804B280200ull, 0x2048020024040010ull, 0x0102C04004010200ull,
+    0x020408204C002010ull, 0x02411100020080C1ull, 0x102A008084042100ull, 0x0941030000A09846ull,
+    0x0244100800400200ull, 0x4000901010080696ull, 0x0000280404180020ull, 0x0800042008240100ull,
+    0x0220008400088020ull, 0x04020182000904C9ull, 0x0023010400020600ull, 0x0041040020110302ull,
+    0xDCEFD9B54BFCC09Full, 0xF95FFA765AFD602Bull, 0x1401210240484800ull, 0x0022244208010080ull,
+    0x1105040104000210ull, 0x2040088800C40081ull, 0x43FF9A5CF4CA0C01ull, 0x4BFFCD8E7C587601ull,
+    0xFC0FF2865334F576ull, 0xFC0BF6CE5924F576ull, 0x80000B0401040402ull, 0x0020004821880A00ull,
+    0x8200002022440100ull, 0x0009431801010068ull, 0xC3FFB7DC36CA8C89ull, 0xC3FF8A54F4CA2C89ull,
+    0xFFFFFCFCFD79EDFFull, 0xFC0863FCCB147576ull, 0x040C000022013020ull, 0x2000104000420600ull,
+    0x0400000260142410ull, 0x0800633408100500ull, 0xFC087E8E4BB2F736ull, 0x43FF9E4EF4CA2C89ull,
+};
+
+#include <iostream> // for debug
+
+inline CBitmap genEdgeMap(CSquare idx) {
+    return CBitmap((kRankMask[RANK_1] | kRankMask[RANK_8]) & ~kRankMask[idx.getRank()]) |
+        ((kFileMask[FILE_A] | kFileMask[FILE_H]) & ~kFileMask[idx.getFile()]);
 }
 
 CBitmap sliderAttacks(CSquare idx, CBitmap occupancy, CBitmap mask) {
-    CBitmap sqrBM(idx);
-    return (((mask & occupancy) - sqrBM) << 1) ^ ((mask & occupancy).reverse() - sqrBM.reverse() << 1).reverse() & mask;
+    CBitmap sqBM; sqBM.set(idx);
+    CBitmap mAndo = mask & occupancy;
+    return ((mAndo - sqBM * 2) ^ CBitmap(mAndo.reverse() - sqBM.reverse() * 2).reverse()) & mask;
 }
 
 unsigned sliderIndex(CBitmap occupancy, Magic magic) {
-    return (((occupancy & magic.mask) * magic.kMagicValue) >> magic.shift);
+    return (((occupancy & magic.mask) * magic.kMagicValue) >> magic.shift).asULL();
 }
 
 // mem pools
 CBitmap RookAttacks[102400];
+CBitmap BishopAttacks[5248];
 
 // tables for every square
 Magic RookTable[SQUARE_LIMIT];
+Magic BishopTable[SQUARE_LIMIT];
 
 void initRookAttacks(CSquare idx) {
-    CBitmap edges = ((kRankMask[0] | kRankMask[7]) & ~kRankMask[idx.getRank()]) |
-        ((kFileMask[0] | kFileMask[7]) & ~kFileMask[idx.getFile()]);
+    CBitmap edges = genEdgeMap(idx);
+    CBitmap occupancy = 0ull;
+    CBitmap yAttackAxis = kFileMask[idx.getFile()];
+    CBitmap xAttackAxis = kRankMask[idx.getRank()];
+
+    //this partitions info
+    RookTable[idx].kMagicValue = kRookMagics[idx];
+    RookTable[idx].mask = (xAttackAxis ^ yAttackAxis) & ~edges;
+    RookTable[idx].shift = 64 - RookTable[idx].mask.count();
+
+    if (idx != 63)
+        RookTable[idx + 1].offset = RookTable[idx].offset + (1ull << RookTable[idx].mask.count());
+
+    do{
+        unsigned sIndex = sliderIndex(occupancy, RookTable[idx]);
+        RookTable[idx].offset[sIndex] = (sliderAttacks(idx, occupancy, xAttackAxis) | sliderAttacks(idx, occupancy, yAttackAxis));
+        occupancy = (occupancy - RookTable[idx].mask) & RookTable[idx].mask;
+    } while (occupancy != 0ull);
+}
+
+void initBishopAttacks(CSquare idx) {
+    CBitmap edges = genEdgeMap(idx);
+    CBitmap occupancy = 0ull;
+    CBitmap diagAttackAxis = kDiagonalMask[idx.getDiagonal()];
+    CBitmap antiDiagAttackAxis = kAntiDiagonalMask[idx.getAntiDiagonal()];
+
+    BishopTable[idx].kMagicValue = kBishopMagics[idx];
+    BishopTable[idx].mask = (diagAttackAxis ^ antiDiagAttackAxis) & ~edges;
+    BishopTable[idx].shift = 64 - BishopTable[idx].mask.count();
+
+    if (idx != 63)
+        BishopTable[idx + 1].offset = BishopTable[idx].offset + (1ull << BishopTable[idx].mask.count());
+
+    do {
+        unsigned sIndex = sliderIndex(occupancy, BishopTable[idx]);
+        BishopTable[idx].offset[sIndex] = (sliderAttacks(idx, occupancy, diagAttackAxis) | sliderAttacks(idx, occupancy, antiDiagAttackAxis));
+        occupancy = (occupancy - BishopTable[idx].mask) & BishopTable[idx].mask;
+    } while (occupancy != 0ull);
 }
 
 void initAttackTables() {
-    
+    RookTable[a1].offset = RookAttacks;
+    BishopTable[a1].offset = BishopAttacks;
+
+    for (unsigned idx = a1; idx < SQUARE_LIMIT; ++idx) {
+        initRookAttacks(idx);
+        initBishopAttacks(idx);
+    }
 }

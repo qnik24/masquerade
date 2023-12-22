@@ -17,12 +17,13 @@ extern const CBitmap kPawnAttacks[COLOR_LIMIT][SQUARE_LIMIT];
 extern const CBitmap kKnightAttacks[SQUARE_LIMIT];
 extern const CBitmap kKingAttacks[SQUARE_LIMIT];
 
-extern const Magic RookTable[SQUARE_LIMIT];
-extern const Magic BishopTable[SQUARE_LIMIT];
+extern Magic RookTable[SQUARE_LIMIT];
+extern Magic BishopTable[SQUARE_LIMIT];
 
 void initAttackTables();
+unsigned sliderIndex(CBitmap occupancy, Magic magic);
 
-inline CBitmap pawnAttacks(bool color, CSquare position) {
+inline CBitmap pawnAttacks(CSquare position, bool color) {
 	return kPawnAttacks[color][position];
 }
 
@@ -31,4 +32,12 @@ inline CBitmap knightAttacks(CSquare position) {
 }
 inline CBitmap kingAttacks(CSquare position) {
 	return kKingAttacks[position];
+}
+
+inline CBitmap rookAttacks(CSquare position, CBitmap occupancy) {
+	return RookTable[position].offset[sliderIndex(occupancy, RookTable[position])];
+}
+
+inline CBitmap bishopAttacks(CSquare position, CBitmap occupancy) {
+	return BishopTable[position].offset[sliderIndex(occupancy, BishopTable[position])];
 }

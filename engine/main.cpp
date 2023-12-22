@@ -6,7 +6,14 @@ using std::cout;
 using std::endl;
 
 int main(int argv, char* argc[]) {
-	cout << ((knightAttacks(e4) | kingAttacks(e4)) & pawnAttacks(WHITE, e4)).ppbb() << endl;
+	// always call this first
+	initAttackTables();
+	
+	CBitmap occ;
+	occ.set(e5);
+	occ.set(f4);
+	occ.set(d3);
+	cout << bishopAttacks(e4, occ).ppbb() << endl;
 
 	return EXIT_SUCCESS;
 }

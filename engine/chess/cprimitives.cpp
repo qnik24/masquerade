@@ -5,7 +5,7 @@
 CBitmap CBitmap::reverse() const {
 	// https://www.chessprogramming.org/Flipping_Mirroring_and_Rotating#Vertical
 	unsigned long long retMap = m_Map;
-	retMap = (retMap & 0x5555555555555555) << 1 | (retMap >> 1) & 0x5555555555555555;
+	retMap = (retMap & 0x5555555555555555ull) << 1 | (retMap >> 1) & 0x5555555555555555ull;
 	retMap = (retMap & 0x3333333333333333) << 2 | (retMap >> 2) & 0x3333333333333333;
 	retMap = (retMap & 0x0f0f0f0f0f0f0f0f) << 4 | (retMap >> 4) & 0x0f0f0f0f0f0f0f0f;
 	retMap = (retMap & 0x00ff00ff00ff00ff) << 8 | (retMap >> 8) & 0x00ff00ff00ff00ff;
