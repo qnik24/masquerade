@@ -10,10 +10,7 @@ int main(int argv, char* argc[]) {
 	initAttackTables();
 	
 	CBitmap occ;
-	occ.set(e5);
-	occ.set(f4);
-	occ.set(d3);
-	cout << bishopAttacks(e4, occ).ppbb() << endl;
+	cout << bishopAttacks(a8, occ).ppbb() << endl;
 
 	return EXIT_SUCCESS;
 }

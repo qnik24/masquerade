@@ -51,3 +51,14 @@ enum CSqrValues : unsigned {
 };
 
 extern const char* SQ2STR[65];
+
+// looks dumb but its the best fit??
+enum Pieces : unsigned {
+    EMPTY_SQUARES = 0, NO_PIECE = 0,
+    wPAWN = 1, wKNIGHT, wBISHOP, wROOK, wQUEEN, wKING,
+    wPIECES = 7,
+    bPAWN, bKNIGHT, bBISHOP, bROOK, bQUEEN, bKING,
+    bPIECES,
+    OCCUPIED, 
+    PIECE_LIMIT
+};

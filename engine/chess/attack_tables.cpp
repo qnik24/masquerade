@@ -76,7 +76,7 @@ const CBitmap kKingAttacks[SQUARE_LIMIT] = {
     0x2838000000000000ull, 0x5070000000000000ull, 0xa0e0000000000000ull, 0x40c0000000000000ull
 };
 
-constexpr uint64_t kRookMagics[64] = {
+constexpr uint64_t kRookMagics[SQUARE_LIMIT] = {
     0xA180022080400230ull, 0x0040100040022000ull, 0x0080088020001002ull, 0x0080080280841000ull,
     0x4200042010460008ull, 0x04800A0003040080ull, 0x0400110082041008ull, 0x008000A041000880ull,
     0x10138001A080C010ull, 0x0000804008200480ull, 0x00010011012000C0ull, 0x0022004128102200ull,
@@ -95,7 +95,7 @@ constexpr uint64_t kRookMagics[64] = {
     0x411FFFDDFFDBF4D6ull, 0x0801000804000603ull, 0x0003FFEF27EEBE74ull, 0x7645FFFECBFEA79Eull,
 };
 
-constexpr uint64_t kBishopMagics[64] = {
+constexpr uint64_t kBishopMagics[SQUARE_LIMIT] = {
     0xFFEDF9FD7CFCFFFFull, 0xFC0962854A77F576ull, 0x5822022042000000ull, 0x2CA804A100200020ull,
     0x0204042200000900ull, 0x2002121024000002ull, 0xFC0A66C64A7EF576ull, 0x7FFDFDFCBD79FFFFull,
     0xFC0846A64A34FFF6ull, 0xFC087A874A3CF7F6ull, 0x1001080204002100ull, 0x1810080489021800ull,
@@ -150,7 +150,7 @@ void initRookAttacks(CSquare idx) {
     RookTable[idx].mask = (xAttackAxis ^ yAttackAxis) & ~edges;
     RookTable[idx].shift = 64 - RookTable[idx].mask.count();
 
-    if (idx != 63)
+    if (idx != h8)
         RookTable[idx + 1].offset = RookTable[idx].offset + (1ull << RookTable[idx].mask.count());
 
     do{
@@ -170,7 +170,7 @@ void initBishopAttacks(CSquare idx) {
     BishopTable[idx].mask = (diagAttackAxis ^ antiDiagAttackAxis) & ~edges;
     BishopTable[idx].shift = 64 - BishopTable[idx].mask.count();
 
-    if (idx != 63)
+    if (idx != h8)
         BishopTable[idx + 1].offset = BishopTable[idx].offset + (1ull << BishopTable[idx].mask.count());
 
     do {
