@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{da702211-8fea-4d6e-b208-9061310ce99d}</ProjectGuid>
+    <ProjectGuid>{333e34e4-78a1-4861-a3b5-505105541246}</ProjectGuid>
     <RootNamespace>engine</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
@@ -71,24 +71,24 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <OutDir>$(SolutionDir)\bin\$(Configuration)\</OutDir>
-    <IntDir>$(SolutionDir)\bin\intermediate\$(Configuration)\</IntDir>
     <TargetName>$(SolutionName)</TargetName>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\$(PlatformTarget)\</OutDir>
+    <IntDir>$(SolutionDir)bin\$(Configuration)\$(PlatformTarget)\inter\</IntDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <OutDir>$(SolutionDir)\bin\$(Configuration)\</OutDir>
-    <IntDir>$(SolutionDir)\bin\intermediate\$(Configuration)\</IntDir>
     <TargetName>$(SolutionName)</TargetName>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\$(PlatformTarget)\</OutDir>
+    <IntDir>$(SolutionDir)bin\$(Configuration)\$(PlatformTarget)\inter\</IntDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(SolutionDir)\bin\$(Configuration)\</OutDir>
-    <IntDir>$(SolutionDir)\bin\intermediate\$(Configuration)\</IntDir>
     <TargetName>$(SolutionName)</TargetName>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\$(PlatformTarget)\</OutDir>
+    <IntDir>$(SolutionDir)bin\$(Configuration)\$(PlatformTarget)\inter\</IntDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(SolutionDir)\bin\$(Configuration)\</OutDir>
-    <IntDir>$(SolutionDir)\bin\intermediate\$(Configuration)\</IntDir>
     <TargetName>$(SolutionName)</TargetName>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\$(PlatformTarget)\</OutDir>
+    <IntDir>$(SolutionDir)bin\$(Configuration)\$(PlatformTarget)\inter\</IntDir>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -147,15 +147,17 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="chess\attack_tables.cpp" />
-    <ClCompile Include="chess\cprimitives.cpp" />
+    <ClCompile Include="chess\bitmap.cpp" />
     <ClCompile Include="chess\cvalues.cpp" />
+    <ClCompile Include="chess\moveGenerator.cpp" />
+    <ClCompile Include="engine.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="chess\attack_tables.h" />
-    <ClInclude Include="chess\cprimitives.h" />
+    <ClInclude Include="chess\bitmap.hpp" />
     <ClInclude Include="chess\cvalues.h" />
+    <ClInclude Include="chess\moveGenerator.hpp" />
+    <ClInclude Include="engine.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

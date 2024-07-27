@@ -1,16 +1,11 @@
 #include <iostream>
-#include "chess/attack_tables.h"
+#include "chess/bitmap.hpp"
+#include "chess/moveGenerator.hpp"
 
-// debug purposes
-using std::cout;
-using std::endl;
-
-int main(int argv, char* argc[]) {
-	// always call this first
-	initAttackTables();
-	
-	CBitmap occ;
-	cout << bishopAttacks(a8, occ).ppbb() << endl;
+int main(int argc, char argv[]) {
+	MoveGenerator mGen;
+	bitmap occupancy = {c5};
+	std::cout << mGen.bishopAttack(e4, occupancy).asStringMap() << std::endl;
 
 	return EXIT_SUCCESS;
 }
