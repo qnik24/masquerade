@@ -1,5 +1,5 @@
 #include <iostream>
-#include "chess/bitmap.hpp"
+
 #include "chess/moveGenerator.hpp"
 
 int main(int argc, char argv[]) {

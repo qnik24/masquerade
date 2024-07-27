@@ -24,12 +24,6 @@ u16 bitmap::count() const {
 #endif
 }
 
-/*
-bitmap bitmap::reversed() const {
-	return *this;
-}
-*/
-
 // DEBUG
 std::string bitmap::asStringMap() const {
 	std::string stringMap;

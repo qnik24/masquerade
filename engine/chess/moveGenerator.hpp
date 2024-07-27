@@ -2,8 +2,7 @@
 #define MOVE_GEN
 
 #include <array>
-#include "bitmap.hpp"
-#include "cvalues.h"
+#include "primitives/primitives.hpp"
 
 struct magicBlock {
 	bitmap* blockPointer = NULL;

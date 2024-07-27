@@ -21,10 +21,10 @@
     <ClCompile Include="engine.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="chess\cvalues.cpp">
+    <ClCompile Include="chess\primitives\cvalues.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="chess\bitmap.cpp">
+    <ClCompile Include="chess\primitives\bitmap.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="chess\moveGenerator.cpp">
@@ -32,16 +32,22 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="chess\cvalues.h">
+    <ClInclude Include="chess\primitives\cvalues.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="engine.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="chess\bitmap.hpp">
+    <ClInclude Include="chess\primitives\bitmap.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="chess\moveGenerator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="chess\position.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="chess\primitives\primitives.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

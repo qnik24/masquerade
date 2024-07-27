@@ -1,8 +1,6 @@
 HIGH PRIO:
-	-implement the precomputed attacks
-		*implement king attacks
-	-implement magic attack boards
+	-implement Position class
 
 LOW PRIO:
 	-test the "bitmap" class a bit more
-	-test the implemented attack maps
+	-test all the precomputed attack tables

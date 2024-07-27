@@ -35,8 +35,6 @@ public:
     bool get(u16 sq) const { return static_cast<bool>(map & (1ull << sq)); }
     u16 lsb() const;
     u16 count() const;
-    // maybe we dont need this one
-    //bitmap reversed() const;
 
     // DEBUG
     std::string asStringMap() const;
