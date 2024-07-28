@@ -33,7 +33,7 @@ enum colors : u16 {
 };
 
 enum pieces : u16 {
-    pawn, knight, bishop, rook, queen, king, PIECE_LIMITS
+    pawn, knight, bishop, rook, queen, king, PIECE_LIMIT
 };
 
 extern const u64 kFileMask[];

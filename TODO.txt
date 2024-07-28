@@ -1,5 +1,8 @@
 HIGH PRIO:
-	-implement Position class
+	-implement Position structure
+		-implement initPieces and initCastling
+	-add UndoInfo structure
+	-add CastlingRights structure
 
 LOW PRIO:
 	-test the "bitmap" class a bit more
