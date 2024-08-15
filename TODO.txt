@@ -1,9 +1,8 @@
 HIGH PRIO:
-	-implement Position structure
-		-implement initPieces and initCastling
-	-add UndoInfo structure
-	-add CastlingRights structure
-
+	-implement Move structure to primitives
+	-implement generateMoves for MoveGen class
 LOW PRIO:
 	-test the "bitmap" class a bit more
 	-test all the precomputed attack tables
+	-test Position structure
+

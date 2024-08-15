@@ -1,14 +1,82 @@
 #include "position.hpp"
 
+#include <iostream>
+
 bool Position::initPieces(std::string piecePlacements) {
-	return false;
+	u16 rank = rank_8, file = file_a;
+	memset(mailbox, null_square, SQUARE_LIMIT);
+
+	for (auto c : piecePlacements) {
+		if (c == '/') {
+			--rank;
+			file = file_a;
+		}
+		else if (std::isdigit(c))
+			file += c - '0';
+		else {
+			bool color = std::isupper(c);
+			u16 idx = rank * 8 + file;
+			occupancies[2].set(idx);
+			occupancies[color].set(idx);
+			switch (tolower(c)) {
+			// if white, add an 8 to denote
+			case 'p':
+				pieceBitmaps[color][pawn].set(idx);
+				mailbox[idx] = 8 * color | pawn;
+				break;
+			case 'n':
+				pieceBitmaps[color][knight].set(idx);
+				mailbox[idx] = 8 * color | knight;
+				break;
+			case 'b':
+				pieceBitmaps[color][bishop].set(idx);
+				mailbox[idx] = 8 * color | bishop;
+				break;
+			case 'r':
+				pieceBitmaps[color][rook].set(idx);
+				mailbox[idx] = 8 * color | rook;
+				break;
+			case 'q':
+				pieceBitmaps[color][queen].set(idx);
+				mailbox[idx] = 8 * color | queen;
+				break;
+			case 'k':
+				pieceBitmaps[color][king].set(idx);
+				mailbox[idx] = 8 * color | king;
+				break;
+			default:
+				fputs("Unknown piece!", stderr);
+				return false;
+			}
+			++file;
+		}
+	}
+	return true;
 }
 
 bool Position::initCastling(std::string castlingRights) {
-	return false;
-}
+	for (char c : castlingRights) {
+		// KQkq 
+		switch (c) {
+		case 'K':
+			history[ply].setCastlingRight(UMInfo::wKINGSIDE);
+			break;
+		case 'Q':
+			history[ply].setCastlingRight(UMInfo::wQUEENSIDE);
+			break;
+		case 'k':
+			history[ply].setCastlingRight(UMInfo::bKINGSIDE);
+			break;
+		case 'q':
+			history[ply].setCastlingRight(UMInfo::bQUEENSIDE);
+			break;
+		default:
+			break;
+		}
+	}
 
-#include <iostream> // DEBUG purposes
+	return true;
+}
 
 Position::Position(std::string fenString) {
 	std::vector<std::string> fenTokens;
@@ -37,17 +105,6 @@ Position::Position(std::string fenString) {
 		exit(1);
 	}
 
-	// parse en passant square
-	if (fenTokens[3][0] == '-')
-		en_passant = null_square;
-	else {
-		en_passant = (fenTokens[3][0] - 'a') + 8 * (fenTokens[3][1] - '1');
-		if (en_passant < a1 || en_passant > h8) {
-			fputs("Not valid en passant square!", stderr);
-			exit(1);
-		}
-	}
-
 	try {
 		ply = std::stoull(fenTokens[4]);
 	}
@@ -58,12 +115,23 @@ Position::Position(std::string fenString) {
 		fputs(("Out of range: " + std::string(e.what()) + "\n").c_str(), stderr);
 	}
 
+	// parse en passant square
+	if (fenTokens[3][0] == '-')
+		history[ply].en_passant = null_square;
+	else {
+		history[ply].en_passant = (fenTokens[3][0] - 'a') + 8 * (fenTokens[3][1] - '1');
+		if (history[ply].en_passant < a1 || history[ply].en_passant > h8) {
+			fputs("Not valid en passant square!", stderr);
+			exit(1);
+		}
+	}
+
 	if (!initPieces(fenTokens[0])) {
 		fputs("Could not initialize pieces!", stderr);
 		exit(1);
 	}
 
-	if (!initCastling(fenTokens[1])) {
+	if (!initCastling(fenTokens[2])) {
 		fputs("Could not initialize castling rights!", stderr);
 		exit(1);
 	}
