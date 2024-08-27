@@ -1,8 +1,8 @@
 HIGH PRIO:
-	-implement Move structure to primitives
 	-implement generateMoves for MoveGen class
 LOW PRIO:
 	-test the "bitmap" class a bit more
 	-test all the precomputed attack tables
 	-test Position structure
+	-test Move structure
 

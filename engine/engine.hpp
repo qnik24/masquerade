@@ -1,8 +1,8 @@
 #ifndef ENGINE
 #define ENGINE
 
-#include "chess/moveGenerator.hpp"
-#include "chess/position.hpp"
+#include "engine_components/moveGenerator.hpp"
+#include "engine_components/position.hpp"
 
 class EngineUCI {
 public:

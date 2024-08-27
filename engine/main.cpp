@@ -1,7 +1,7 @@
 #include <iostream>
 
-#include "chess/moveGenerator.hpp"
-#include "chess/position.hpp"
+#include "engine_components/moveGenerator.hpp"
+#include "engine_components/position.hpp"
 
 int main(int argc, char argv[]) {
 	MoveGenerator mGen;
