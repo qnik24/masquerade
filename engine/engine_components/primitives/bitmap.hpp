@@ -30,7 +30,7 @@ public:
 
     void set(u16 sq) { map |= 1ull << sq; }
     void pop(u16 sq) { map &= ~(1ull << sq); }
-    void poplsb() { pop(lsb()); }
+    u16 poplsb() { u16 l = lsb(); pop(lsb()); return l; }
 
     bool get(u16 sq) const { return static_cast<bool>(map & (1ull << sq)); }
     u16 lsb() const;

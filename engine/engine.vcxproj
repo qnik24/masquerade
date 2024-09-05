@@ -157,9 +157,11 @@
     <ClCompile Include="engine_components\position.cpp" />
     <ClCompile Include="engine.cpp" />
     <ClCompile Include="engine_components\primitives\move.cpp" />
+    <ClCompile Include="engine_components\attack_tables.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="engine_components\attack_tables.h" />
     <ClInclude Include="engine_components\primitives\bitmap.hpp" />
     <ClInclude Include="engine_components\primitives\cvalues.h" />
     <ClInclude Include="engine_components\moveGenerator.hpp" />

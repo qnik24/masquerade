@@ -29,7 +29,7 @@ enum ranks : u16 {
 };
 
 enum colors : u16 {
-    black, white, COLOR_LIMIT
+    black, white, occupancy = 2, COLOR_LIMIT = 2
 };
 
 enum pieces : u16 {

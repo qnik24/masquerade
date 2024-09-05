@@ -36,6 +36,9 @@
     <ClCompile Include="engine_components\primitives\move.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="engine_components\attack_tables.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="engine_components\primitives\cvalues.h">
@@ -57,6 +60,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="engine_components\primitives\move.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="engine_components\attack_tables.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

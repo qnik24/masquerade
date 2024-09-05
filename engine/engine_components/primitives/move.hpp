@@ -1,5 +1,6 @@
 #ifndef MOVE
 
+#include <vector>
 #include "cvalues.h"
 
 class Move {
@@ -35,5 +36,8 @@ private:
 	u16 data;
 	const u16 squareMask = 0b111111;
 };
+
+
+typedef std::vector<Move> MoveList;
 
 #endif // !MOVE

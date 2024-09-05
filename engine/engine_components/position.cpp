@@ -16,7 +16,7 @@ bool Position::initPieces(std::string piecePlacements) {
 		else {
 			bool color = std::isupper(c);
 			u16 idx = rank * 8 + file;
-			occupancies[2].set(idx);
+			occupancies[occupancy].set(idx);
 			occupancies[color].set(idx);
 			switch (tolower(c)) {
 			// if white, add an 8 to denote

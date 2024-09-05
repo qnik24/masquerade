@@ -1,5 +1,7 @@
 HIGH PRIO:
 	-implement generateMoves for MoveGen class
+	-add a string getter for Move class
+
 LOW PRIO:
 	-test the "bitmap" class a bit more
 	-test all the precomputed attack tables
